@@ -13,10 +13,6 @@ from argx.type_ import auto
 from argx.parser import _ArgumentGroup
 from argx.utils import format_title
 from diot import Diot
-from pipen.utils import update_dict
-
-# from pipen.utils import is_loading_pipeline
-from pipen_annotate import annotate
 
 from .defaults import PIPELINE_ARGS_GROUP, FLATTEN_PROC_ARGS, PIPEN_ARGS
 from .utils import hyphenate_arg
@@ -110,6 +106,8 @@ def _pre_parse(psr: Parser, args: Sequence[str], ns: Namespace):
         if not action.default:
             action.default = nested
         else:
+            from pipen.utils import update_dict
+
             action.default = update_dict(
                 action.default,
                 nested,
@@ -433,6 +431,8 @@ class Parser(ArgumentParser, metaclass=ParserMeta):
         order: int = 0,
     ) -> None:
         """Add process arguments"""
+        from pipen_annotate import annotate
+
         if is_start:
             hide = False
 

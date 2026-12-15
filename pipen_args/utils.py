@@ -5,7 +5,6 @@ from diot import Diot
 from argx import Namespace
 from argx.parser import _NamespaceArgumentGroup
 from argx.action import HelpAction, NamespaceAction
-from pipen.utils import get_marked, update_dict
 
 from .defaults import PIPEN_ARGS
 
@@ -72,6 +71,8 @@ def _dump_dict(
     Returns:
         A list of lines to write to the TOML file
     """
+    from pipen.utils import update_dict
+
     out = []
     for key, value in sorted(
         parsed_dict.items(), key=lambda x: _sort_dict(x, parser, prefix)
@@ -223,6 +224,8 @@ async def dump_args(
         dumped_file: The path to the TOML file
         procs: The processes in the pipeline
     """
+    from pipen.utils import get_marked
+
     parsed_dict = vars(parsed)
     proc2group = {}
     procgroups = set()
