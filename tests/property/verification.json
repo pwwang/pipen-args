@@ -1,0 +1,265 @@
+{
+ "repo": "pipen-args",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.39,
+  "tail": "............................                                             [100%]\n============================= slowest 5 durations ==============================\n0.11s call     tests/property/test_dump_properties.py::test_dump_args_writes_to_cloud_like_path_creating_parents\n0.09s call     tests/property/test_parser_properties.py::test_help_percent_sign_in_declared_output\n0.08s call     tests/property/test_dump_properties.py::test_out_override_roundtrip_and_parser_defaults\n0.08s call     tests/property/test_dump_properties.py::test_dump_preserves_values_help_and_table_order\n0.08s call     tests/property/test_dump_properties.py::test_dump_envs_json_merges_to_envs_depth\n28 passed in 1.16s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_out_override_roundtrip_and_parser_defaults",
+   "pre_fix_commit": "69a937975eef962f4cc155fd9ac547771d765457",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "-args/tests/property/test_dump_properties.py:71: in test_out_override_roundtrip_and_parser_defaults\n    from pipen_args.utils import replace_output_value\nE   ImportError: cannot import name 'replace_output_value' from 'pipen_args.utils' (/home/pwwang/github/.opt-run/property/prefix/pipen-args-69a937975e/pipen_args/utils.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_dump_properties.py::test_out_override_roundtrip_and_parser_defaults\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_dump_args_writes_to_cloud_like_path_creating_parents",
+   "pre_fix_commit": "0ce68634066a22ee2f9328ef4d3d6c625556446b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.6,
+   "tail": "    | Failing test case: check(\n    |     # The test always failed when commented parts were varied together.\n    |     value=0,  # or any other generated value\n    |     subdir='a',  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_dump_properties.py::test_dump_args_writes_to_cloud_like_path_creating_parents\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.87s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_dump_envs_json_merges_to_envs_depth",
+   "pre_fix_commit": "dc85e625d5594cf87f9bbfc55f686bf88a637037",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.0,
+   "tail": "    |     override_c=0,  # or any other generated value\n    |     override_x=0,  # or any other generated value\n    |     depth=1,  # or any other generated value\n    |     flattened=False,  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_dump_properties.py::test_dump_envs_json_merges_to_envs_depth\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.07s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_dump_preserves_values_help_and_table_order",
+   "pre_fix_commit": "b57b20162b5484fe13770ff02594a21dc5d40076",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "=========================\n_______________ test_dump_preserves_values_help_and_table_order ________________\n../../wt/pipen-args/tests/property/test_dump_properties.py:330: in test_dump_preserves_values_help_and_table_order\n    from pipen_args.utils import _dump_dict\nE   ModuleNotFoundError: No module named 'pipen_args.utils'\n=========================== short test summary info ============================\nFAILED tests/property/test_dump_properties.py::test_dump_preserves_values_help_and_table_order\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_pre_parse_nested_arguments",
+   "pre_fix_commit": "7e5d4226d41a752adde75cc548104f26b7f051fc",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "E       value=0,  # or any other generated value\nE       use_eq=False,  # or any other generated value\nE   )\nE   Explanation:\nE       These lines were always and only run by failing test cases:\nE           /home/pwwang/github/.opt-run/property/wt/pipen-args/tests/property/test_parser_properties.py:84\n=========================== short test summary info ============================\nFAILED tests/property/test_parser_properties.py::test_pre_parse_nested_arguments\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.02s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_help_percent_sign_in_declared_output",
+   "pre_fix_commit": "0b2b6bee291d9df0c8ba111528824f2d2dd67285",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "    |     value=(lambda left, right: f'{left}%{right}')(\n    |         left='',  # or any other generated value\n    |         right='',\n    |     ),\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_parser_properties.py::test_help_percent_sign_in_declared_output\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.84s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_parser_help_flags_all_aliases",
+   "pre_fix_commit": "ca548e6d9a439eff452a00298492518d9448628c",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "E     \nE     Extra items in the left set:\nE     '--help'\nE     '--help+'\nE     '-h+'\nE     '-h'\n=========================== short test summary info ============================\nFAILED tests/property/test_parser_properties.py::test_parser_help_flags_all_aliases\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_choices_are_typed_consistently",
+   "pre_fix_commit": "65f7ba4a6eeefe03dc01eec3d96c0b1a27eb0f68",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 2.3,
+   "tail": "ython-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args/__init__.py:14: in <module>\n    from slugify import slugify\nE   ModuleNotFoundError: No module named 'slugify'\n=========================== short test summary info ============================\nERROR tests/property/test_parser_properties.py::test_choices_are_typed_consistently\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_proc_arg_defaults_isolated_between_procs",
+   "pre_fix_commit": "1f6cd7d80dc7d9918875d34332a39d5c385ca191",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.4,
+   "tail": "E       forks_a=1,  # or any other generated value\nE       forks_b=11,  # or any other generated value\nE       cache_a=True,  # or any other generated value\nE       scheduler_a='a',  # or any other generated value\nE       plugin_val=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_parser_properties.py::test_proc_arg_defaults_isolated_between_procs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.62s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_parser_singleton_initializes_once",
+   "pre_fix_commit": "bf141a4f348c23c3fc12f177bc3323563fea1bbf",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "ython/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args.py:9: in <module>\n    from pyparam import Params\nE   ModuleNotFoundError: No module named 'pyparam'\n=========================== short test summary info ============================\nERROR tests/property/test_parser_properties.py::test_parser_singleton_initializes_once\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_flatten_proc_args_auto_resolution",
+   "pre_fix_commit": "07610b4bd374f766d7de1e715ff4637ef5afd3c4",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args.py:7: in <module>\n    from pardoc import google_parser\nE   ModuleNotFoundError: No module named 'pardoc'\n=========================== short test summary info ============================\nERROR tests/property/test_parser_properties.py::test_flatten_proc_args_auto_resolution\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_multiline_proc_description_in_help",
+   "pre_fix_commit": "56af5e71f105b68399ab3de2adb0026e4c0510f7",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args.py:7: in <module>\n    from pardoc import google_parser\nE   ModuleNotFoundError: No module named 'pardoc'\n=========================== short test summary info ============================\nERROR tests/property/test_parser_properties.py::test_multiline_proc_description_in_help\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_hidden_proc_output_omitted_from_normal_help",
+   "pre_fix_commit": "2609eae2a2afd8053783f211f6152b9430e6d8d5",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": ".14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args.py:7: in <module>\n    from pardoc import google_parser\nE   ModuleNotFoundError: No module named 'pardoc'\n=========================== short test summary info ============================\nERROR tests/property/test_parser_properties.py::test_hidden_proc_output_omitted_from_normal_help\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_plugin_config_options_preserved_on_init",
+   "pre_fix_commit": "a1781e9eb12f5e8f61ea7d4eccbec94380a05345",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.3,
+   "tail": "E   KeyError: 'kept'\nE   Failing test case: check(\nE       # The test always failed when commented parts were varied together.\nE       kept='aa',  # or any other generated value\nE       extra='aa',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_plugin_config_options_preserved_on_init\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.54s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_profile_selection_loads_config",
+   "pre_fix_commit": "f643ae1576150de7067da99ccd44158e8217655b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "y (`Pipen.outdir`, or `Pipen(outdir=...)`), ignore the v...e `outdir` is given by a higher priority (`Pipen.outdir`, or `Pipen(outdir=...)`), ignore the value from cli arguments'\n    | Failing test case: check(\n    |     cli='p1',  # or any other generated value\n    |     preset='p1',\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_profile_selection_loads_config\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.39s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_args_plugin_priority_is_negative",
+   "pre_fix_commit": "817235045776275e0f12409f5d1a5ce8e7216334",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "____ test_args_plugin_priority_is_negative _____________________\n../../wt/pipen-args/tests/property/test_plugin_properties.py:87: in test_args_plugin_priority_is_negative\n    assert isinstance(ArgsPlugin.priority, int)\n                      ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: type object 'ArgsPlugin' has no attribute 'priority'\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_args_plugin_priority_is_negative\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_proc_defaults_survive_absent_cli_options",
+   "pre_fix_commit": "328ba8dcda0c8e067534ebe559e240eabf6d79e1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.0,
+   "tail": "E       cache=True,  # or any other generated value\nE       error_strategy='ignore',  # or any other generated value\nE       forks=1,  # or any other generated value\nE       num_retries=0,  # or any other generated value\nE       scheduler='local',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_proc_defaults_survive_absent_cli_options\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.59s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_no_false_dir_warnings_with_preset_dirs",
+   "pre_fix_commit": "404fcd595a69fd15664a0031d5236488159e4b4a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.4,
+   "tail": "E       [red](!)[/red] Pipeline `...\nE     \nE     ...Full output truncated (106 lines hidden), use '-vv' to show\nE   Failing test case: check(\nE       tag='aa',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_no_false_dir_warnings_with_preset_dirs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.04s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_higher_priority_dirs_win_with_deferred_warnings",
+   "pre_fix_commit": "fec6947857c50f406142de8d9c775223ab370f96",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "gher_priority_dirs_win_0/out_cli') = <pipen.pipen.Pipen object at 0x7beab17e27b0>.outdir\nE    +  and   PosixPath('/tmp/pytest-of-pwwang/pytest-387/test_higher_priority_dirs_win_0/out_hi') = resolve()\nE    +    where resolve = PosixPath('/tmp/pytest-of-pwwang/pytest-387/test_higher_priority_dirs_win_0/out_hi').resolve\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_higher_priority_dirs_win_with_deferred_warnings\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_cli_workdir_and_outdir_are_honored",
+   "pre_fix_commit": "d29ccdaf7ac6f0beac5c315a34590c2053c98d6a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 7.7,
+   "tail": "lve = (PosixPath('/tmp/pytest-of-pwwang/pytest-388/test_cli_workdir_and_outdir_ar0/cli_wd_aa') / 'test').resolve\nE   Failing test case: check(\nE       # The test always failed when commented parts were varied together.\nE       outname='aa',  # or any other generated value\nE       wdname='aa',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_cli_workdir_and_outdir_are_honored\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.74s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_name_change_infers_outdir_and_workdir",
+   "pre_fix_commit": "91f7360a894cb955780819f4cea62aa2d34f3a52",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "thon-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args.py:7: in <module>\n    from pardoc import google_parser\nE   ModuleNotFoundError: No module named 'pardoc'\n=========================== short test summary info ============================\nERROR tests/property/test_plugin_properties.py::test_name_change_infers_outdir_and_workdir\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_single_proc_option_defaults_from_proc",
+   "pre_fix_commit": "c4ddef149b126afd95d1eca61b7341d2211e93f0",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "thon-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args.py:7: in <module>\n    from pardoc import google_parser\nE   ModuleNotFoundError: No module named 'pardoc'\n=========================== short test summary info ============================\nERROR tests/property/test_plugin_properties.py::test_single_proc_option_defaults_from_proc\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_pipeline_desc_none_renders_help",
+   "pre_fix_commit": "1ed9742dbcd77a8b56079e94a8081b4b5a2cedd5",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipen_args.py:10: in <module>\n    from pyparam import Params\nE   ModuleNotFoundError: No module named 'pyparam'\n=========================== short test summary info ============================\nERROR tests/property/test_plugin_properties.py::test_pipeline_desc_none_renders_help\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_proc_scheduler_passed_to_process",
+   "pre_fix_commit": "321246453e4befacdcab4c8eff5fd7c6cbea0ce9",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.4,
+   "tail": "nvalid 'json' value: 'oubbvr'\n\u001b[1m\u001b[4mUsage\u001b[0m\u001b[0m: python -m pytest [-h | -h+] [options]\npython -m pytest: error: argument --SchedProc.scheduler_opts: invalid 'json' value: 'hf0olwa'\n\u001b[1m\u001b[4mUsage\u001b[0m\u001b[0m: python -m pytest [-h | -h+] [options]\npython -m pytest: error: argument --SchedProc.scheduler_opts: invalid 'json' value: 'a'\n=========================== short test summary info ============================\nFAILED tests/property/test_plugin_properties.py::test_proc_scheduler_passed_to_process\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.10s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_opts_precedence",
+   "pre_fix_commit": "667e7dbaea9a32b7cdb84d8f93150eb6f5a62768",
+   "outcome": "error_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "^^^^^^^^^^^^^^^^^^^^^^^^\n/home/pwwang/.local/share/uv/python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ModuleNotFoundError: No module named 'pipen_args.plugin'\n=========================== short test summary info ============================\nERROR tests/property/test_procgroup_properties.py::test_procgroup_opts_precedence\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_handles_absent_parsed_namespace",
+   "pre_fix_commit": "7dc16bbbce26b49c721ca65010e2852f581e33e9",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": "rgs/tests/property/test_procgroup_properties.py:84: in test_procgroup_handles_absent_parsed_namespace\n    assert pg.opts.x == 1\nE   AssertionError: assert 3 == 1\nE    +  where 3 = Diot({'x': 3, 'y': 2}).x\nE    +    where Diot({'x': 3, 'y': 2}) = <tests.property.test_procgroup_properties.PG object at 0x726804542520>.opts\n=========================== short test summary info ============================\nFAILED tests/property/test_procgroup_properties.py::test_procgroup_handles_absent_parsed_namespace\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_runtime_procs_loaded",
+   "pre_fix_commit": "9dc75331f1a497b026f5b3bc70c528e42e604b48",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../wt/pipen-args/tests/property/test_procgroup_properties.py:8: in <module>\n    from pipen_args import ProcGroup\npipen_args/__init__.py:14: in <module>\n    from slugify import slugify\nE   ModuleNotFoundError: No module named 'slugify'\n=========================== short test summary info ============================\nERROR tests/property/test_procgroup_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_loads_as_pipeline",
+   "pre_fix_commit": "8e3e4242ed248613744279616b652d5427870aa0",
+   "outcome": "PASSED_pre_fix(not_demonstrated)",
+   "rc": 0,
+   "wall_s": 1.2,
+   "tail": ".                                                                        [100%]\n1 passed in 0.13s",
+   "attempts": 4
+  }
+ ],
+ "errors": []
+}
