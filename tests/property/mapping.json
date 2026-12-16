@@ -1,0 +1,602 @@
+{
+ "repo": "pipen-args",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_out_override_roundtrip_and_parser_defaults",
+   "invariant": "Output declarations can be overridden per key while preserving declaration shape, item type, other items and idempotency, and --out.<key> argument defaults stay absent until explicitly given.",
+   "primary_fix": "a21f290d71817a9c116b5604521623facc1a19ee",
+   "fix_commits": [
+    "a21f290d71817a9c116b5604521623facc1a19ee"
+   ],
+   "pre_fix_commit": "69a937975eef962f4cc155fd9ac547771d765457",
+   "demonstrated": "confirmed: FAILED at pre-fix 69a937975e"
+  },
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_dump_args_writes_to_cloud_like_path_creating_parents",
+   "invariant": "Argument dumps write through PanPath-style path objects (cloud or local), create missing parent directories, and produce parseable TOML.",
+   "primary_fix": "5a60147e7fba689306401d0498db293bfd31f2b0",
+   "fix_commits": [
+    "5a60147e7fba689306401d0498db293bfd31f2b0"
+   ],
+   "pre_fix_commit": "0ce68634066a22ee2f9328ef4d3d6c625556446b",
+   "demonstrated": "confirmed: FAILED at pre-fix 0ce6863406"
+  },
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_dump_envs_json_merges_to_envs_depth",
+   "invariant": "Dumping JSON env values merges them with their declared defaults up to each process's envs_depth before serializing TOML.",
+   "primary_fix": "6d6b2822ffb0015305ae88b829856c2ea3735505",
+   "fix_commits": [
+    "6d6b2822ffb0015305ae88b829856c2ea3735505"
+   ],
+   "pre_fix_commit": "dc85e625d5594cf87f9bbfc55f686bf88a637037",
+   "demonstrated": "confirmed: FAILED at pre-fix dc85e625d5"
+  },
+  {
+   "nodeid": "tests/property/test_dump_properties.py::test_dump_preserves_values_help_and_table_order",
+   "invariant": "Argument dumping preserves scalar, dict and namespace values and help comments, skips help/dotted/private keys, comments out None values, and orders scalars before tables.",
+   "primary_fix": "3be3b63569c8c1ca25e57fe97eb70670f7e9faf0",
+   "fix_commits": [
+    "3be3b63569c8c1ca25e57fe97eb70670f7e9faf0"
+   ],
+   "pre_fix_commit": "b57b20162b5484fe13770ff02594a21dc5d40076",
+   "demonstrated": "confirmed: FAILED at pre-fix b57b20162b"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_pre_parse_nested_arguments",
+   "invariant": "_pre_parse turns --ns.a.b, --ns.x[i].y and --ns.x[i] options into the corresponding nested dict/list structures while removing only matched arguments.",
+   "primary_fix": "f19d18101835d4e4aa9f796483b853fb9fa201c7",
+   "fix_commits": [
+    "f19d18101835d4e4aa9f796483b853fb9fa201c7"
+   ],
+   "pre_fix_commit": "7e5d4226d41a752adde75cc548104f26b7f051fc",
+   "demonstrated": "confirmed: FAILED at pre-fix 7e5d4226d4"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_help_percent_sign_in_declared_output",
+   "invariant": "Declared output defaults containing percent signs render literally in help without %-formatting errors or doubled percents.",
+   "primary_fix": "6ef292d7bbb56a21b1a89bcd6bf539c94d379fdd",
+   "fix_commits": [
+    "6ef292d7bbb56a21b1a89bcd6bf539c94d379fdd"
+   ],
+   "pre_fix_commit": "0b2b6bee291d9df0c8ba111528824f2d2dd67285",
+   "demonstrated": "confirmed: FAILED at pre-fix 0b2b6bee29"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_parser_help_flags_all_aliases",
+   "invariant": "The parser always accepts all four help aliases -h/--help/-h+/--help+ (even when add_help is overridden) and exits cleanly.",
+   "primary_fix": "425f523a34ea95fffe17fc8d47eb041fca1899ec",
+   "fix_commits": [
+    "425f523a34ea95fffe17fc8d47eb041fca1899ec"
+   ],
+   "pre_fix_commit": "ca548e6d9a439eff452a00298492518d9448628c",
+   "demonstrated": "confirmed: FAILED at pre-fix ca548e6d9a"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_choices_are_typed_consistently",
+   "invariant": "Choices are declared with the same type as their converted values: loglevel accepts any case and cache accepts booleans and force.",
+   "primary_fix": "f337092e28ba066981ff41cce85fcb1d13b96bc9",
+   "fix_commits": [
+    "f337092e28ba066981ff41cce85fcb1d13b96bc9"
+   ],
+   "pre_fix_commit": "65f7ba4a6eeefe03dc01eec3d96c0b1a27eb0f68",
+   "demonstrated": "confirmed: ERRORED at pre-fix 65f7ba4a6e"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_proc_arg_defaults_isolated_between_procs",
+   "invariant": "Per-process argument defaults come from each process's own attributes with fallback to pipeline defaults, without mutating global PIPEN_ARGS or leaking between processes.",
+   "primary_fix": "8661c3def812bd7e40df562c5778625305518f17",
+   "fix_commits": [
+    "8661c3def812bd7e40df562c5778625305518f17"
+   ],
+   "pre_fix_commit": "1f6cd7d80dc7d9918875d34332a39d5c385ca191",
+   "demonstrated": "confirmed: FAILED at pre-fix 1f6cd7d80d"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_parser_singleton_initializes_once",
+   "invariant": "Parser() is a singleton whose initialization runs once; repeated construction returns the same parser without adding actions.",
+   "primary_fix": "91f17cee1f86c58239372f5fcbfd15df058a764f",
+   "fix_commits": [
+    "91f17cee1f86c58239372f5fcbfd15df058a764f"
+   ],
+   "pre_fix_commit": "bf141a4f348c23c3fc12f177bc3323563fea1bbf",
+   "demonstrated": "confirmed: ERRORED at pre-fix bf141a4f34"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_flatten_proc_args_auto_resolution",
+   "invariant": "flatten_proc_args='auto' resolves to True only for single-process pipelines and False for multiprocess pipelines.",
+   "primary_fix": "36b558cd80d6f111b06d0fee463ffb3dbec81a2a",
+   "fix_commits": [
+    "36b558cd80d6f111b06d0fee463ffb3dbec81a2a"
+   ],
+   "pre_fix_commit": "07610b4bd374f766d7de1e715ff4637ef5afd3c4",
+   "demonstrated": "confirmed: ERRORED at pre-fix 07610b4bd3"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_multiline_proc_description_in_help",
+   "invariant": "Multiline process descriptions are preserved in full in the parser description and help output.",
+   "primary_fix": "cdaa86f87424e3ec29cf6f21b5e6f054b888a5cf",
+   "fix_commits": [
+    "cdaa86f87424e3ec29cf6f21b5e6f054b888a5cf"
+   ],
+   "pre_fix_commit": "56af5e71f105b68399ab3de2adb0026e4c0510f7",
+   "demonstrated": "confirmed: ERRORED at pre-fix 56af5e71f1"
+  },
+  {
+   "nodeid": "tests/property/test_parser_properties.py::test_hidden_proc_output_omitted_from_normal_help",
+   "invariant": "Process output options are visible when the process is shown but hidden from normal help when args_hide/hide is True.",
+   "primary_fix": "f4e36f1038bafe5551249b71c48364b18a873ed9",
+   "fix_commits": [
+    "f4e36f1038bafe5551249b71c48364b18a873ed9"
+   ],
+   "pre_fix_commit": "2609eae2a2afd8053783f211f6152b9430e6d8d5",
+   "demonstrated": "confirmed: ERRORED at pre-fix 2609eae2a2"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_plugin_config_options_preserved_on_init",
+   "invariant": "Pipeline config options already present in pipen.config (plugin_opts/template_opts/scheduler_opts) survive plugin.on_init and merge with profile and CLI options.",
+   "primary_fix": "e95a5e154c3579145ef9c13bab4b3435922aba1e",
+   "fix_commits": [
+    "e95a5e154c3579145ef9c13bab4b3435922aba1e"
+   ],
+   "pre_fix_commit": "a1781e9eb12f5e8f61ea7d4eccbec94380a05345",
+   "demonstrated": "confirmed: FAILED at pre-fix a1781e9eb1"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_profile_selection_loads_config",
+   "invariant": "The effective profile is the preset pipeline profile when set, otherwise CLI --profile, and its config is loaded; a higher-priority preset warns and is not overridden.",
+   "primary_fix": "ac420947206a16b4acf200c37be36eafbbf36bc2",
+   "fix_commits": [
+    "ac420947206a16b4acf200c37be36eafbbf36bc2",
+    "db112b5c0c5f439b58722dade9e5464105cd8249"
+   ],
+   "pre_fix_commit": "f643ae1576150de7067da99ccd44158e8217655b",
+   "demonstrated": "confirmed: FAILED at pre-fix f643ae1576"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_args_plugin_priority_is_negative",
+   "invariant": "ArgsPlugin declares negative priority (-9) so it initializes after core plugins.",
+   "primary_fix": "45dba07eff2cd4a3833dc210019cba83e9b928e8",
+   "fix_commits": [
+    "45dba07eff2cd4a3833dc210019cba83e9b928e8"
+   ],
+   "pre_fix_commit": "817235045776275e0f12409f5d1a5ce8e7216334",
+   "demonstrated": "confirmed: FAILED at pre-fix 8172350457"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_proc_defaults_survive_absent_cli_options",
+   "invariant": "Absent CLI per-process options do not overwrite class-level process settings with None.",
+   "primary_fix": "8a10bc1b4260c1b74385793812825bd2ebd0e333",
+   "fix_commits": [
+    "8a10bc1b4260c1b74385793812825bd2ebd0e333"
+   ],
+   "pre_fix_commit": "328ba8dcda0c8e067534ebe559e240eabf6d79e1",
+   "demonstrated": "confirmed: FAILED at pre-fix 328ba8dcda"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_no_false_dir_warnings_with_preset_dirs",
+   "invariant": "A preset outdir/workdir equal to the parsed/default value does not emit a higher-priority warning.",
+   "primary_fix": "328ba8dcda0c8e067534ebe559e240eabf6d79e1",
+   "fix_commits": [
+    "328ba8dcda0c8e067534ebe559e240eabf6d79e1"
+   ],
+   "pre_fix_commit": "404fcd595a69fd15664a0031d5236488159e4b4a",
+   "demonstrated": "confirmed: FAILED at pre-fix 404fcd595a"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_higher_priority_dirs_win_with_deferred_warnings",
+   "invariant": "CLI outdir/workdir/forks/template_opts are ignored with deferred warnings when the pipeline provides higher-priority values, which win.",
+   "primary_fix": "3056534e4c3a45e180dfbf44d737cb39bb37f40c",
+   "fix_commits": [
+    "3056534e4c3a45e180dfbf44d737cb39bb37f40c"
+   ],
+   "pre_fix_commit": "fec6947857c50f406142de8d9c775223ab370f96",
+   "demonstrated": "confirmed: FAILED at pre-fix fec6947857"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_cli_workdir_and_outdir_are_honored",
+   "invariant": "--workdir and --outdir from the command line are honored as the pipeline's base directories, with the pipeline name appended to workdir.",
+   "primary_fix": "dcb0dcf1a090e8db99e212c19f5be993f5c4ba77",
+   "fix_commits": [
+    "dcb0dcf1a090e8db99e212c19f5be993f5c4ba77",
+    "251b1a98318b06650af4bf3f41eaa27349ec12c8"
+   ],
+   "pre_fix_commit": "d29ccdaf7ac6f0beac5c315a34590c2053c98d6a",
+   "demonstrated": "confirmed: FAILED at pre-fix d29ccdaf7a"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_name_change_infers_outdir_and_workdir",
+   "invariant": "When --name changes the pipeline name, default outdir and workdir are inferred from the new name.",
+   "primary_fix": "ce620f0154ee8438605f75f23d33b3d24cf034b0",
+   "fix_commits": [
+    "ce620f0154ee8438605f75f23d33b3d24cf034b0"
+   ],
+   "pre_fix_commit": "91f7360a894cb955780819f4cea62aa2d34f3a52",
+   "demonstrated": "confirmed: ERRORED at pre-fix 91f7360a89"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_single_proc_option_defaults_from_proc",
+   "invariant": "A flattened single-process pipeline resolves option defaults from that process's settings rather than generic pipeline config defaults.",
+   "primary_fix": "69a0f78872739cc5c340582989f648dd83938b29",
+   "fix_commits": [
+    "69a0f78872739cc5c340582989f648dd83938b29"
+   ],
+   "pre_fix_commit": "c4ddef149b126afd95d1eca61b7341d2211e93f0",
+   "demonstrated": "confirmed: ERRORED at pre-fix c4ddef149b"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_pipeline_desc_none_renders_help",
+   "invariant": "A pipeline with desc=None still initializes and renders help without crashing.",
+   "primary_fix": "aa9ba692b68d261371db5a658c41269268947204",
+   "fix_commits": [
+    "aa9ba692b68d261371db5a658c41269268947204"
+   ],
+   "pre_fix_commit": "1ed9742dbcd77a8b56079e94a8081b4b5a2cedd5",
+   "demonstrated": "confirmed: ERRORED at pre-fix 1ed9742dbc"
+  },
+  {
+   "nodeid": "tests/property/test_plugin_properties.py::test_proc_scheduler_passed_to_process",
+   "invariant": "Per-process scheduler options (--<Proc>.scheduler) can be passed on the command line and are applied to the process.",
+   "primary_fix": "70f4da7b73c80b43382ba5eb7c64c9e59564a4e6",
+   "fix_commits": [
+    "70f4da7b73c80b43382ba5eb7c64c9e59564a4e6"
+   ],
+   "pre_fix_commit": "321246453e4befacdcab4c8eff5fd7c6cbea0ce9",
+   "demonstrated": "confirmed: FAILED at pre-fix 321246453e"
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_opts_precedence",
+   "invariant": "ProcGroup opts precedence is constructor keyword opts over parsed CLI opts over DEFAULTS, with None values ignored.",
+   "primary_fix": "1cc22bd32f2dafc1a6515a73345f5e8731f8c4db",
+   "fix_commits": [
+    "1cc22bd32f2dafc1a6515a73345f5e8731f8c4db"
+   ],
+   "pre_fix_commit": "667e7dbaea9a32b7cdb84d8f93150eb6f5a62768",
+   "demonstrated": "confirmed: ERRORED at pre-fix 667e7dbaea"
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_handles_absent_parsed_namespace",
+   "invariant": "When a ProcGroup's parsed namespace argument is absent or None, ProcGroup initialization does not crash and preserves DEFAULTS.",
+   "primary_fix": "ebf756d6cd686b79008385ceb2f014775f5e4703",
+   "fix_commits": [
+    "ebf756d6cd686b79008385ceb2f014775f5e4703"
+   ],
+   "pre_fix_commit": "7dc16bbbce26b49c721ca65010e2852f581e33e9",
+   "demonstrated": "confirmed: FAILED at pre-fix 7dc16bbbce"
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_runtime_procs_loaded",
+   "invariant": "ProcGroup exposes opts, post_init results, and runtime procs and starts loaded from its add_proc methods.",
+   "primary_fix": "cab9ae3894afdaeebd3d70625172b65a07f1e80c",
+   "fix_commits": [
+    "cab9ae3894afdaeebd3d70625172b65a07f1e80c"
+   ],
+   "pre_fix_commit": "9dc75331f1a497b026f5b3bc70c528e42e604b48",
+   "demonstrated": "confirmed: ERRORED at pre-fix 9dc75331f1"
+  },
+  {
+   "nodeid": "tests/property/test_procgroup_properties.py::test_procgroup_loads_as_pipeline",
+   "invariant": "A ProcGroup can be loaded directly as a pipeline with its CLI arguments and its generated processes built.",
+   "primary_fix": "ca7d2850148099744c0e94799c15aea244211cda",
+   "fix_commits": [
+    "ca7d2850148099744c0e94799c15aea244211cda"
+   ],
+   "pre_fix_commit": "8e3e4242ed248613744279616b652d5427870aa0",
+   "demonstrated": "NOT demonstrated: passed at pre-fix 8e3e4242ed",
+   "note": "passed at the parent of ca7d2850 in 4 attempts: load_in_proc() does not reproduce the @pipen- load-only CLI path this fix changed (the procgroup still builds and its opts resolve); the invariant is general but its pre-fix bug is not exercised by this harness"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "6ef292d7bbb56a21b1a89bcd6bf539c94d379fdd",
+   "date": "2026-10-08",
+   "subject": "fix: escape percent signs in help text to prevent rendering issues",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_help_percent_sign_in_declared_output"
+  },
+  {
+   "sha": "a21f290d71817a9c116b5604521623facc1a19ee",
+   "date": "2026-10-01",
+   "subject": "fix: honor --out.<key> arguments instead of silently ignoring them",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": "tests/property/test_dump_properties.py::test_out_override_roundtrip_and_parser_defaults"
+  },
+  {
+   "sha": "0271dfdbf8da9759a970a5f5323d57a05a98a04f",
+   "date": "2026-08-05",
+   "subject": "style: fix pyright issues",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change (pyright suppression comments only)"
+  },
+  {
+   "sha": "f19d18101835d4e4aa9f796483b853fb9fa201c7",
+   "date": "2026-03-26",
+   "subject": "fix: improve handling of nested arguments in pre-parser",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_pre_parse_nested_arguments"
+  },
+  {
+   "sha": "e95a5e154c3579145ef9c13bab4b3435922aba1e",
+   "date": "2025-08-14",
+   "subject": "fix: avoid override default plugin options by on_init hook",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_plugin_config_options_preserved_on_init"
+  },
+  {
+   "sha": "5a60147e7fba689306401d0498db293bfd31f2b0",
+   "date": "2025-08-10",
+   "subject": "fix: use \".open()\" instead of \"open()\" for dumped_file in dump_args to make cloud paths work",
+   "module": "pipen_args/utils.py",
+   "kind": "code",
+   "test": "tests/property/test_dump_properties.py::test_dump_args_writes_to_cloud_like_path_creating_parents"
+  },
+  {
+   "sha": "6d6b2822ffb0015305ae88b829856c2ea3735505",
+   "date": "2025-04-18",
+   "subject": "fix: fix envs_depth not working for json envs items",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_dump_properties.py::test_dump_envs_json_merges_to_envs_depth"
+  },
+  {
+   "sha": "3be3b63569c8c1ca25e57fe97eb70670f7e9faf0",
+   "date": "2025-02-14",
+   "subject": "fix: fix argument dumping",
+   "module": "pipen_args/defaults.py",
+   "kind": "code",
+   "test": "tests/property/test_dump_properties.py::test_dump_preserves_values_help_and_table_order"
+  },
+  {
+   "sha": "425f523a34ea95fffe17fc8d47eb041fca1899ec",
+   "date": "2025-02-11",
+   "subject": "fix: update default add_help option to include multiple help flags",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_parser_help_flags_all_aliases"
+  },
+  {
+   "sha": "ac420947206a16b4acf200c37be36eafbbf36bc2",
+   "date": "2025-01-21",
+   "subject": "fix: fix config lost when profile is preset",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_profile_selection_loads_config"
+  },
+  {
+   "sha": "065789dd5fbeee6b629bde09500ab858481bcf66",
+   "date": "2024-04-06",
+   "subject": "tests: fix incorrect argument name in test_single_proc.py",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - fixes an argument name in an existing test"
+  },
+  {
+   "sha": "70f4da7b73c80b43382ba5eb7c64c9e59564a4e6",
+   "date": "2024-04-01",
+   "subject": "fix: allow scheduler for processes to be passed",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_proc_scheduler_passed_to_process"
+  },
+  {
+   "sha": "db112b5c0c5f439b58722dade9e5464105cd8249",
+   "date": "2023-12-13",
+   "subject": "Fix `--profile` not working",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_profile_selection_loads_config"
+  },
+  {
+   "sha": "45dba07eff2cd4a3833dc210019cba83e9b928e8",
+   "date": "2023-07-24",
+   "subject": "\ud83d\udc1b Add priority to the plugin to fix pwwang/pipen-log2file#1 and potential future bugs alike",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_args_plugin_priority_is_negative"
+  },
+  {
+   "sha": "ca7d2850148099744c0e94799c15aea244211cda",
+   "date": "2023-06-14",
+   "subject": "\ud83d\udc1b Fix error when loading the procgroup only",
+   "module": "pipen_args/defaults.py",
+   "kind": "code",
+   "test": "tests/property/test_procgroup_properties.py::test_procgroup_loads_as_pipeline"
+  },
+  {
+   "sha": "ebf756d6cd686b79008385ceb2f014775f5e4703",
+   "date": "2023-06-07",
+   "subject": "\ud83d\udc1b Fix when `ProcGroup` argument is `None`",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": "tests/property/test_procgroup_properties.py::test_procgroup_handles_absent_parsed_namespace"
+  },
+  {
+   "sha": "9f8c6a24e112cc4b42a6ada261697b6038478ece",
+   "date": "2023-05-24",
+   "subject": "\ud83d\udc1b Fix Union type hint in run_pipeline function",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - fixes a Union type hint in tests/conftest.py"
+  },
+  {
+   "sha": "8a10bc1b4260c1b74385793812825bd2ebd0e333",
+   "date": "2023-04-17",
+   "subject": "\ud83d\udc1b Fix proc attr being overwritten by None",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_proc_defaults_survive_absent_cli_options"
+  },
+  {
+   "sha": "328ba8dcda0c8e067534ebe559e240eabf6d79e1",
+   "date": "2023-04-17",
+   "subject": "\ud83d\udc1b Fix false warnings of outdir and workdir",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_no_false_dir_warnings_with_preset_dirs"
+  },
+  {
+   "sha": "3056534e4c3a45e180dfbf44d737cb39bb37f40c",
+   "date": "2023-04-16",
+   "subject": "\ud83d\udc1b Fix --outdir and --workdir",
+   "module": "pipen_args/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_higher_priority_dirs_win_with_deferred_warnings"
+  },
+  {
+   "sha": "dcb0dcf1a090e8db99e212c19f5be993f5c4ba77",
+   "date": "2023-04-16",
+   "subject": "\ud83d\udc1b Fix --workdir not working",
+   "module": "pipen_args/defaults.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_cli_workdir_and_outdir_are_honored"
+  },
+  {
+   "sha": "8661c3def812bd7e40df562c5778625305518f17",
+   "date": "2023-04-14",
+   "subject": "\ud83d\udc1b Fix proc values not used as default",
+   "module": "pipen_args/parser_.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_proc_arg_defaults_isolated_between_procs"
+  },
+  {
+   "sha": "49fe5556c457b7995933b07ebd0f55d63311dd17",
+   "date": "2023-04-14",
+   "subject": "\ud83d\udcdd Fix README.md",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only - README.md"
+  },
+  {
+   "sha": "2a133486c274ed56d62ac4990e96127a012f9d5c",
+   "date": "2023-03-22",
+   "subject": "\ud83d\udc1bFix tests for ns action",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - updates tests for ns action"
+  },
+  {
+   "sha": "1cc22bd32f2dafc1a6515a73345f5e8731f8c4db",
+   "date": "2023-03-10",
+   "subject": "\ud83d\udd27 Fix opts not passed to procgroup not taking effect",
+   "module": "pipen_args/procgroup.py",
+   "kind": "code",
+   "test": "tests/property/test_procgroup_properties.py::test_procgroup_opts_precedence"
+  },
+  {
+   "sha": "cab9ae3894afdaeebd3d70625172b65a07f1e80c",
+   "date": "2023-03-03",
+   "subject": "\u2705 Fix and add tests for procgroup",
+   "module": "pipen_args/procgroup.py",
+   "kind": "code",
+   "test": "tests/property/test_procgroup_properties.py::test_procgroup_runtime_procs_loaded"
+  },
+  {
+   "sha": "f337092e28ba066981ff41cce85fcb1d13b96bc9",
+   "date": "2023-02-24",
+   "subject": "\ud83d\udc1b Fix choices options",
+   "module": "pipen_args/utils.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_choices_are_typed_consistently"
+  },
+  {
+   "sha": "cd9b69f7aea3d0113d5c213d29d69e5bd490fafb",
+   "date": "2023-02-24",
+   "subject": "\ud83d\udea8 Fix typing for python 3.7",
+   "module": "pipen_args/utils.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - Python 3.7 typing compatibility"
+  },
+  {
+   "sha": "36b558cd80d6f111b06d0fee463ffb3dbec81a2a",
+   "date": "2023-01-25",
+   "subject": "\ud83d\udc1b Fix flatten_proc_args auto turns to True when len procs > 1",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_flatten_proc_args_auto_resolution"
+  },
+  {
+   "sha": "ce620f0154ee8438605f75f23d33b3d24cf034b0",
+   "date": "2023-01-25",
+   "subject": "\ud83d\udc1b Fix outdir not working when name is given",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_name_change_infers_outdir_and_workdir"
+  },
+  {
+   "sha": "d0d3c69e7c8be69e5139a11d1b5b5c7b37233dd7",
+   "date": "2022-12-06",
+   "subject": "\ud83d\udea8 Fix linting for examples",
+   "module": "examples/example-config.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change (examples linting only)"
+  },
+  {
+   "sha": "c5c52c17469e8dc78b6c4a06de338ea1a85db832",
+   "date": "2022-11-18",
+   "subject": "\ud83d\udea8 Fix linting",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change (help wording lint fix)"
+  },
+  {
+   "sha": "69a0f78872739cc5c340582989f648dd83938b29",
+   "date": "2022-09-28",
+   "subject": "\ud83d\udc1b Fix wrong configs for single-proc pipeline",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_single_proc_option_defaults_from_proc"
+  },
+  {
+   "sha": "251b1a98318b06650af4bf3f41eaa27349ec12c8",
+   "date": "2022-03-31",
+   "subject": "Fix `--workdir` not working",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_cli_workdir_and_outdir_are_honored"
+  },
+  {
+   "sha": "f4e36f1038bafe5551249b71c48364b18a873ed9",
+   "date": "2021-11-15",
+   "subject": "\ud83e\ude79 Fix output not hidden when `args_hide` is True",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_hidden_proc_output_omitted_from_normal_help"
+  },
+  {
+   "sha": "cdaa86f87424e3ec29cf6f21b5e6f054b888a5cf",
+   "date": "2021-11-11",
+   "subject": "\ud83e\ude79 Fix only showing first line of multline descriptions",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_multiline_proc_description_in_help"
+  },
+  {
+   "sha": "aa9ba692b68d261371db5a658c41269268947204",
+   "date": "2021-10-04",
+   "subject": "\ud83d\udc1b 0.0.4: Fix when pipen.desc is `None`",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_plugin_properties.py::test_pipeline_desc_none_renders_help"
+  },
+  {
+   "sha": "91f17cee1f86c58239372f5fcbfd15df058a764f",
+   "date": "2021-09-17",
+   "subject": "\ud83e\ude79 Add an example for hiding arguments from help page; and fix Args.__init__() called twice for instances.",
+   "module": "pipen_args.py",
+   "kind": "code",
+   "test": "tests/property/test_parser_properties.py::test_parser_singleton_initializes_once"
+  }
+ ]
+}

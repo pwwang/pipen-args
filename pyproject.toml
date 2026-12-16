@@ -29,6 +29,7 @@ dev = [
     "pytest-forked>=1",
     "pipen-verbose>=1.1",
     "backports-asyncio-runner>=1.1.0; python_version < '3.11'",
+    "hypothesis>=6.141.1",
 ]
 
 [build-system]
@@ -43,7 +44,7 @@ filterwarnings = [
 # console_output_style = "progress"
 # junit_family = "xunit1"
 asyncio_mode = "auto"
-
+asyncio_default_fixture_loop_scope = "function"
 [tool.black]
 line-length = 88
 target-version = ['py39', 'py310', 'py311', 'py312']
