@@ -1,0 +1,192 @@
+{
+ "schema_version": 1,
+ "repo": "pipen-args",
+ "dist_name": "pipen-args",
+ "relation": "transitive",
+ "pinned_version": ">=1.2",
+ "installed_version": "1.3.1",
+ "installed_version_inventory": "1.3.2",
+ "generated_at": "2026-12-15T14:08:02.474157-07:00",
+ "git": {
+  "default_branch": "master",
+  "base_ref": "origin/master",
+  "base_sha": "11c9fdbea15b05ff12f9b493fecbeb914c0e4c7b",
+  "working_branch": "opt/aggressive-optimization",
+  "task": "t_322e8182",
+  "harness_commit": "e629bac304203d74a3e3403ac224163bfa2946fc",
+  "no_library_source_changes": true
+ },
+ "environment": {
+  "wsl": {
+   "wsl_distro": "Ubuntu-24.04",
+   "wsl_kernel": "6.18.40.1-microsoft-standard-WSL2",
+   "host_cpu_model": "13th Gen Intel(R) Core(TM) i9-13900",
+   "cpu_count": 32,
+   "memory_gb": 23.5,
+   "uv_version": "uv 0.11.6 (x86_64-unknown-linux-gnu)",
+   "system_python": "Python 3.12.16",
+   "load_average_at_build": [
+    0.94,
+    2.7,
+    6.21
+   ],
+   "machine_note": "shared dev box; other unrelated agent workloads (langgraph/smart-cyto) were running during measurements - every timing is a median of >=5 samples"
+  },
+  "repo_venv": {
+   "version_info": "3.14",
+   "include_system_site_packages": "false",
+   "uv": "0.12.2"
+  },
+  "python_version": "3.14",
+  "python_executable": "/home/pwwang/github/pipen-args/.venv/bin/python"
+ },
+ "test_suite": {
+  "documented": "CI build.yml: uv sync --all-groups --all-extras; uv run pytest tests/",
+  "sync_command": "uv sync --all-groups --all-extras",
+  "prep_command": null,
+  "test_command": "uv run pytest tests/",
+  "reproduce": "cd ~/github/pipen-args && uv sync --all-groups --all-extras && uv run pytest tests/ --junitxml=<out>/junit.xml",
+  "status": "completed",
+  "counts": {
+   "tests": 79,
+   "passed": 79,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "wall_seconds": 8.364,
+  "exit_code": 0,
+  "junit_xml": "/home/pwwang/github/.opt-run/raw/tests/pipen-args/junit.xml",
+  "failures": [],
+  "skipped_tests": [],
+  "skip_reason": null,
+  "notes": [
+   "wall_seconds is from the second (idle, sequential) pass; the first pass ran while benchmark probes were also executing and is kept as wall_seconds_pass1_concurrent_load",
+   "no pre-existing failures"
+  ],
+  "wall_seconds_pass1_concurrent_load": 260.965
+ },
+ "import_time": {
+  "command": "python -c \"import pipen_args\"",
+  "runs": 5,
+  "import_seconds": {
+   "median": 0.091143,
+   "min": 0.089225,
+   "max": 2.519601,
+   "runs": [
+    2.519601,
+    0.089225,
+    0.090587,
+    0.091143,
+    0.09269
+   ]
+  },
+  "startup_seconds": {
+   "median": 0.008976,
+   "min": 0.008744,
+   "max": 0.009685,
+   "runs": [
+    0.009685,
+    0.009349,
+    0.008782,
+    0.008976,
+    0.008744
+   ]
+  },
+  "import_delta_median_seconds": 0.082167,
+  "python": "/home/pwwang/github/pipen-args/.venv/bin/python",
+  "note": "fresh interpreter per sample; startup_seconds = `python -c pass` baseline; median of --runs=5"
+ },
+ "cache_probe": {
+  "kind": "pure_call",
+  "description": "Parser.parse_args(_internal=True) after set_cli_args([-x, 5])",
+  "measurement": {
+   "first_call_seconds": 3.8e-05,
+   "repeat_call_seconds_median": 0.0,
+   "repeat_call_seconds_min": 0.0,
+   "repeat_call_seconds_max": 1e-06,
+   "repeats": 9,
+   "repeat_runs": [
+    1e-06,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_over_repeat_ratio": 407.239
+  },
+  "note": "first_call = first evaluation on the input; repeat_call = median of 9 subsequent evaluations in the same process on the same input; first_over_repeat_ratio is the headroom a perfect memo cache would recover. The first call can include one-time lazy imports/initialization performed inside the callable (e.g. pipen-filters' slugify imports python-slugify on first use; pipen-args' Parser caches the parsed namespace after the first parse), so the ratio is an upper bound on steady-state re-computation cost."
+ },
+ "existing_benchmarks": {
+  "found": false,
+  "checked": [
+   "benchmarks/ or bench/ or asv config in repo root",
+   "tests/** for pytest-benchmark fixtures"
+  ],
+  "files": [],
+  "benchmark_test_files": [],
+  "note": "none: no benchmark suite / pytest-benchmark tests exist in repo at base commit"
+ },
+ "immunopipe_chain": {
+  "description": "measured inside immunopipe's venv (python 3.12.16) by immunopipe/benchmarks/immunopipe_chain.py",
+  "reproduce": "cd ~/github/immunopipe && uv run --no-sync python benchmarks/immunopipe_chain.py --json -",
+  "cold_imports": [
+   {
+    "module": "pipen_args",
+    "package": "pipen-args",
+    "runs": 5,
+    "startup_median_seconds": 0.006797,
+    "import_median_seconds": 0.107686,
+    "import_min_seconds": 0.104768,
+    "import_max_seconds": 0.110689,
+    "import_delta_median_seconds": 0.100889,
+    "import_runs": [
+     0.107686,
+     0.104768,
+     0.11034,
+     0.107028,
+     0.110689
+    ]
+   }
+  ],
+  "chain_step": {
+   "package": "pipen-args",
+   "desc": "pipen_args.Parser.parse_args(_internal=True) on one parser with set_cli_args",
+   "setup_seconds": 0.000206,
+   "status": "ok",
+   "first_call_seconds": 3.3e-05,
+   "repeat_call_seconds_median": 0.0,
+   "repeat_call_seconds_min": 0.0,
+   "repeat_call_seconds_max": 1e-06,
+   "repeats": 7,
+   "repeat_runs": [
+    1e-06,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_over_repeat_ratio": 295.773
+  }
+ },
+ "harness_files": [
+  "benchmarks/opt_baseline.py",
+  "benchmarks/baseline.json"
+ ],
+ "measurement_protocol": {
+  "test_suite_wall_seconds": "wall clock of the documented test command measured on a second, idle, sequential pass (timeout 1800s; junitxml report parsed for counts)",
+  "import_time": "fresh interpreter `python -c 'import <module>'` vs `python -c pass`, interleaved, median of 5; import_delta = median(import) - median(startup)",
+  "cache_probe": "code in benchmarks/opt_baseline.py: warm setup excluded, first call vs median of 9 repeated calls on identical input in one process",
+  "machine": "WSL Ubuntu-24.04 on Windows 11 host, see environment.wsl"
+ },
+ "raw": {
+  "tests": "/home/pwwang/github/.opt-run/raw/tests/pipen-args",
+  "probe": "/home/pwwang/github/.opt-run/raw/probes/pipen-args.json"
+ }
+}
