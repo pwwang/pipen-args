@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## 1.3.4
+
+- test: add property tests for historical bug fixes
+- fix: set asyncio_default_fixture_loop_scope so pytest-asyncio 1.5 does not abort the run
+- test: property tests for historical bug fixes
+- test: implicit invariants audit: proofs, argued-only invariants and minimized counterexamples (#1)
+- perf: defer pipen/simpleconf imports in pipen-args (import ~2.2x faster) (#2)
+
 ## 1.3.2
 
 - fix: escape percent signs in help text to prevent rendering issues
