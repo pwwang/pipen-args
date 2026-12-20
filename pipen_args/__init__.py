@@ -6,11 +6,9 @@ import sys
 from typing import Any
 
 from diot import Diot
-from simpleconf import Config
 
 from .version import __version__
 from .parser_ import Parser  # noqa: F401
-from .procgroup import ProcGroup  # noqa: F401
 
 
 def __getattr__(name: str) -> Diot | Parser:
@@ -23,6 +21,8 @@ def __getattr__(name: str) -> Diot | Parser:
         # Allow
         # from pipen_args import config
         # to load the config from the file and use it separately
+        from simpleconf import Config
+
         for arg in sys.argv[1:]:
             if arg.startswith("@"):
                 return Config.load(arg[1:])
@@ -42,5 +42,11 @@ def __getattr__(name: str) -> Diot | Parser:
         # from pipen_args import parser
         # to get the parser instance
         return Parser()
+
+    if name == "ProcGroup":
+        # Import lazily, since it needs pipen (and pipen_annotate) at import
+        from .procgroup import ProcGroup
+
+        return ProcGroup
 
     raise AttributeError  # pragma: no cover
